@@ -16,7 +16,7 @@ I highly recommend you read this page first https://discord.com/developers/docs/
 `(String) steam_id - Your game's Steam ID, pass "0" if none, you can use np_steam_app_id macro to get your app's steam id as a string.`
 
 Initializes connection with your Discord client.
-Please call it before calling any other function.
+**Please call it before calling any other function.**
 
 Returns `true` if initialization was successful, and `false` if an error occurred.
 
@@ -55,10 +55,73 @@ Sets additional info for Rich Presence, **must be called BEFORE np_setpresence i
 
 Returns `true` if operation was successful, and `false` if an error occurred.
 
+### np_setpresence_secrets
+`np_setpresence_secrets(matchSecret, spectateSecret, joinSecret)`
+
+`(String) matchSecret - unique hashed string for a player's match.`
+
+`(String) spectateSecret - unique hashed string for Spectate button.`
+
+`(String) joinSecret - unique hashed string for chat invitations and Ask to Join.`
+
+You can use this function to set secret values for your Rich Presence payload.
+
+Returns `true` if operation was successful, and `false` if an error occurred.
+
+### np_setpresence_clearsecrets
+`np_setpresence_clearsecrets()`
+
+Clears all secret values that were set via `np_setpresence_secrets`.
+
+In some cases you only want to clear secrets (to set new ones for example), you can use this function to clear all secrets that were set by this extension.
+
+Returns `true` if operation was successful, and `false` if an error occurred.
+
+### np_setpresence_partyparams
+`np_setpresence_partyparams(partySize, partyMax, partyId)`
+
+`(Integer) partySize - current size of the player's party, lobby, or group.`
+
+`(Integer) partyMax - maximum size of the player's party, lobby, or group.`
+
+`(String) partyId - id of the player's party, lobby, or group.`
+
+You can use this function to set various party options (for setting secret values please refer to `np_setpresence_secrets`)
+
+Returns `true` if operation was successful, and `false` if an error occurred.
+
 ### np_clearpresence
 `np_clearpresence()`
 
-Clears user's Rich Presence.
+Clears user's Rich Presence, **all secrets**, all party options, all timestamps, and resets `instance` flag to 0.
+
+Returns `true` if operation was successful, and `false` if an error occurred.
+
+### np_setpresence_timestamps
+`np_setpresence_timestamps(startTimestamp, endTimestamp)`
+
+`(Integer) startTimestamp - epoch* seconds for game start - including will show time as "elapsed".`
+
+`(Integer) endTimestamp - epoch* seconds for game end - including will show time as "remaining".`
+
+* Epoch as in UNIX Timestamp, it **IS NOT** GameMaker's DateTime timestamp, please use extensions such as [TimeX](http://gm.ekalia.com/doc/timex/) to convert from GM Timestamp to UNIX Timestamp.
+
+Sets "Elapsed" and "Remaining" timestamps for Rich Presence payload.
+
+Returns `true` if operation was successful, and `false` if an error occurred.
+
+### np_respond
+`np_respond(user_id, reply)`
+
+`(String) user_id - user's id.`
+
+`(Discord Reply) reply - can be DISCORD_REPLY_NO, DISCORD_REPLY_YES or DISCORD_REPLY_IGNORE`
+
+When you get a DiscordJoinRequest event, you **must reply to it** by using this function.
+
+See DiscordJoinEvent entry below for more information.
+
+(you can get user_id from the DiscordJoinRequest ds map)
 
 Returns `true` if operation was successful, and `false` if an error occurred.
 
@@ -69,7 +132,11 @@ Returns `true` if operation was successful, and `false` if an error occurred.
 
 `(String) command - Command that Discord should execute to launch your game.`
 
-Refer to Discord documentation for this one, please.
+Tells Discord how it should launch your game (if it wants to).
+
+For example when a player clicked Spectate, Discord will launch your game and fire off a `DiscordSpectateGame` async event, same with `DiscordJoinGame` event.
+
+Make sure you format the command properly, otherwise it may not work.
 
 Returns `true` if operation was successful, and `false` if an error occurred.
 
@@ -80,9 +147,18 @@ Returns `true` if operation was successful, and `false` if an error occurred.
 
 `(String) steam_id - Your game's Steam ID as a string, you can use np_steam_app_id macro to get your app's steam id as a string.`
 
-Refer to Discord documentation for this one, please.
+Same as `np_registergame` but it does `steam://run/steam_id_here` instead and not just blindly execute a command.
 
 Returns `true` if operation was successful, and `false` if an error occurred.
+
+### np_get_avatar_url
+`np_get_avatar_url(user_id, avatar_hash)`
+
+`(String) user_id - User ID (you can get it from DiscordReady or DiscordJoinRequest async event).`
+
+`(String) avatar_hash - User's avatar hash (same).`
+
+Returns a URL to an avatar .png if operation was successful, and an empty string if one of the values are empty strings, or a weird error occurred.
 
 ## Async Social Events
 
@@ -102,10 +178,46 @@ And that's how I'm going to explain these.
 
 `(String) avatar - User's avatar id.`
 
+Happens when Discord-senpai noticed your game-kyun. You get the user-chan's info so that's nice. ~~owo~~
+
 ### DiscordError
 
 `(String) error_message - Error message.`
 
 `(Integer) error_code - Error code.`
 
-There are more events but they can't be triggered as this extension doesn't support lobbies yet.
+Happens when some sort of an error occurred, let's hope you'll never get it.
+
+### DiscordJoinRequest
+
+`(String) user_id - User's Discord User ID. (can be used in np_reply)`
+
+`(String) discriminator - User's username discriminator.`
+
+`(String) username - User's username (without discriminator).`
+
+`(String) avatar - User's avatar id.`
+
+Happens when an another player clicked "Ask to Join" in your Rich Presence status.
+
+You **must** reply to this event (in... 30 seconds I guess?) by using the `np_reply` function (see above).
+
+### DiscordJoinGame
+
+`(String) join_secret - Join secret value you set via np_setpresence_secrets`
+
+Happens when a player joins your game, they get this event with a `join_secret`.
+
+### DiscordSpectateGame
+
+`(String) spectate_secret - Spectate secret value you set via np_setpresence_secrets`
+
+When a user clicks "Spectate" on your profile, their game will open via the command you've set via `np_registergame` or `np_registergame_steam` and then they will get this event containing `spectate_secret`.
+
+### DiscordDisconnected
+
+`(Integer) error_code - error code.`
+
+`(String) error_message - error message.`
+
+Happens when you get kicked out of Discord for some reason. (Perhaps a bad internet connection?)
