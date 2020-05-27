@@ -2,7 +2,7 @@
 
 Here I'm going to explain a set of `np_` functions provided by NekoPresence. And also asynchronous events.
 
-I highly recommend you read this page first https://discord.com/developers/docs/rich-presence/how-to#so-how-does-it-work and then return here, in order to understand what are image keys, user ids, etc.
+I highly recommend you read this page first https://discord.com/developers/docs/rich-presence/how-to#so-how-does-it-work and then return here, in order to understand what are image keys, user ids, etc. (Callbacks are Social Async events in NekoPresence)
 
 ## Functions
 
