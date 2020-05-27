@@ -13,7 +13,7 @@ I highly recommend you read this page first https://discord.com/developers/docs/
 
 `(Bool) autoRegister - whether or not to register an application protocol for your game on the player's computer—necessary to launch games from Discord`
 
-`(String) steam_id - Your game's Steam ID, pass "0" if none.`
+`(String) steam_id - Your game's Steam ID, pass "0" if none, you can use np_steam_app_id macro to get your app's steam id as a string.`
 
 Initializes connection with your Discord client.
 Please call it before calling any other function.
@@ -52,6 +52,35 @@ Returns `true` if operation was successful, and `false` if an error occurred.
 `(Boolean) instance - Currently unused, as this extension doesn't support lobbies yet. (just pass false)`
 
 Sets additional info for Rich Presence, **must be called BEFORE np_setpresence in order to do anything!**
+
+Returns `true` if operation was successful, and `false` if an error occurred.
+
+### np_clearpresence
+`np_clearpresence()`
+
+Clears user's Rich Presence.
+
+Returns `true` if operation was successful, and `false` if an error occurred.
+
+### np_registergame
+`np_registergame(client_id, command)`
+
+`(String) client_id - Your Discord Client/App ID.`
+
+`(String) command - Command that Discord should execute to launch your game.`
+
+Refer to Discord documentation for this one, please.
+
+Returns `true` if operation was successful, and `false` if an error occurred.
+
+### np_registergame_steam
+`np_registergame_steam(client_id, steam_id)`
+
+`(String) client_id - Your Discord Client/App ID.`
+
+`(String) steam_id - Your game's Steam ID as a string, you can use np_steam_app_id macro to get your app's steam id as a string.`
+
+Refer to Discord documentation for this one, please.
 
 Returns `true` if operation was successful, and `false` if an error occurred.
 
