@@ -108,6 +108,8 @@ Returns `true` if operation was successful, and `false` if an error occurred.
 
 * Epoch as in UNIX Timestamp, it **IS NOT** GameMaker's DateTime timestamp, please set `is_unix` to `false` if you're using `date_*` functions to get the current date.
 
+If you set `endTimestamp` to zero, it'll show `startTimestamp` as Elapsed and Discord will count up.
+
 Sets "Elapsed" and "Remaining" timestamps for Rich Presence payload.
 
 Returns `true` if operation was successful, and `false` if an error occurred.
