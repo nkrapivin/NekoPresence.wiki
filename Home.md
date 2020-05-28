@@ -98,13 +98,15 @@ Clears user's Rich Presence, **all secrets**, all party options, all timestamps,
 Returns `true` if operation was successful, and `false` if an error occurred.
 
 ### np_setpresence_timestamps
-`np_setpresence_timestamps(startTimestamp, endTimestamp)`
+`np_setpresence_timestamps(startTimestamp, endTimestamp, is_unix)`
 
 `(Integer) startTimestamp - epoch* seconds for game start - including will show time as "elapsed".`
 
 `(Integer) endTimestamp - epoch* seconds for game end - including will show time as "remaining".`
 
-* Epoch as in UNIX Timestamp, it **IS NOT** GameMaker's DateTime timestamp, please use extensions such as [TimeX](http://gm.ekalia.com/doc/timex/) to convert from GM Timestamp to UNIX Timestamp.
+`(Boolean) is_unix - if your timestamp is a UNIX Epoch timestamp or it's a GM DateTime timestamp.`
+
+* Epoch as in UNIX Timestamp, it **IS NOT** GameMaker's DateTime timestamp, please set `is_unix` to `false` if you're using `date_*` functions to get the current date.
 
 Sets "Elapsed" and "Remaining" timestamps for Rich Presence payload.
 
