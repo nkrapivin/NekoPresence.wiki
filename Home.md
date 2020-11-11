@@ -169,6 +169,12 @@ Returns `true` if operation was successful, and `false` if an error occurred.
 
 Returns a URL to an avatar .png if operation was successful, and an empty string if one of the values are empty strings, or a weird error occurred.
 
+### init/shutdown/registercallbacks functions
+
+You may notice that there are some functions prefixed with `__`.
+
+They are called automatically by GM, please please please NEVER call them manually, *they are for GM.*
+
 ## Async Social Events
 
 They're basically the results of Discord-RPC callbacks.
