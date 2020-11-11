@@ -64,7 +64,7 @@ Returns `true` if operation was successful, and `false` if an error occurred.
 
 `(String) joinSecret - unique hashed string for chat invitations and Ask to Join.`
 
-You can use this function to set secret values for your Rich Presence payload.
+You can use this function to set secret values for your Rich Presence payload, **must be called BEFORE np_setpresence in order to do anything!**
 
 Returns `true` if operation was successful, and `false` if an error occurred.
 
@@ -89,6 +89,7 @@ Returns `true` if operation was successful, and `false` if an error occurred.
 `(DISCORD_PARTY_PRIVACY_) partyPrivacy - party privacy level, can be DISCORD_PARTY_PRIVACY_PRIVATE or DISCORD_PARTY_PRIVACY_PUBLIC.`
 
 You can use this function to set various party options (for setting secret values please refer to `np_setpresence_secrets`)
+**Must be called BEFORE np_setpresence in order to do anything!**
 
 Returns `true` if operation was successful, and `false` if an error occurred.
 
@@ -113,6 +114,8 @@ Returns `true` if operation was successful, and `false` if an error occurred.
 If you set `endTimestamp` to zero, it'll show `startTimestamp` as Elapsed and Discord will count up.
 
 Sets "Elapsed" and "Remaining" timestamps for Rich Presence payload.
+
+**Must be called BEFORE np_setpresence in order to do anything!**
 
 Returns `true` if operation was successful, and `false` if an error occurred.
 
