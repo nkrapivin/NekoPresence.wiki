@@ -78,13 +78,15 @@ In some cases you only want to clear secrets (to set new ones for example), you 
 Returns `true` if operation was successful, and `false` if an error occurred.
 
 ### np_setpresence_partyparams
-`np_setpresence_partyparams(partySize, partyMax, partyId)`
+`np_setpresence_partyparams(partySize, partyMax, partyId, partyPrivacy)`
 
 `(Integer) partySize - current size of the player's party, lobby, or group.`
 
 `(Integer) partyMax - maximum size of the player's party, lobby, or group.`
 
 `(String) partyId - id of the player's party, lobby, or group.`
+
+`(DISCORD_PARTY_PRIVACY_) partyPrivacy - party privacy level, can be DISCORD_PARTY_PRIVACY_PRIVATE or DISCORD_PARTY_PRIVACY_PUBLIC.`
 
 You can use this function to set various party options (for setting secret values please refer to `np_setpresence_secrets`)
 
