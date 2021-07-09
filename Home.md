@@ -169,6 +169,23 @@ Returns `true` if operation was successful, and `false` if an error occurred.
 
 Returns a URL to an avatar .png if operation was successful, and an empty string if one of the values are empty strings, or a weird error occurred.
 
+### np_setpresence_buttons
+`np_setpresence_buttons(btnId, btnName, btnUrl)`
+
+`(Integer) - btnId - can be either 0 or 1.`
+
+`(String) - btnName - Name of the button, cannot be an empty string.`
+
+`(String) - btnUrl - URL to where the button will point to, cannot be an empty string.`
+
+Sets the label and the url of a button, there can only be up to 2 buttons created.
+
+Please always set button names from 0 to 1.
+
+Do not leave the button 0 empty if you have a button 1 set.
+
+Returns `true` if operation was successful, and `false` if an error occurred.
+
 ### init/shutdown/registercallbacks functions
 
 You may notice that there are some functions prefixed with `__`.
